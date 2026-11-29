@@ -1,777 +1,135 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jihoon Kwon | Master's Student, Seoul National University</title>
-    <meta name="description" content="Jihoon Kwon is a master's student in Artificial Intelligence at Seoul National University, advised by Jaeyoung Do in the AIDAS Lab. Research on model representations, publications, and news.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Jihoon Kwon's research and selected publications on how deep learning models represent information.">
+    <title>Jihoon Kwon | Seoul National University</title>
     <style>
-        :root {
-            --accent: #003262;
-            --accent-hover: #00264d;
-            --section-heading: #2b6b7c;
-            --heading: #17364e;
-            --muted: #526574;
-            --soft-border: #b8cad7;
-            --focus: #2674b2;
-            --bg: #dce8ed;
-            --panel: rgba(255, 255, 255, 0.95);
-            --line: #d5e0e8;
-            --text: #243746;
-            --subtext: #4b5e6d;
-            --shadow: 0 18px 44px rgba(0, 25, 48, 0.16);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        section,
-        .publication-item {
-            scroll-margin-top: 24px;
-        }
-
-        a:focus-visible {
-            outline: 3px solid var(--focus);
-            outline-offset: 4px;
-        }
+        * { box-sizing: border-box; }
 
         body {
-            position: relative;
-            isolation: isolate;
-            min-height: 100vh;
-            font-family: "Space Grotesk", "Noto Sans KR", "Helvetica Neue", sans-serif;
-            color: var(--text);
-            background: var(--accent);
-            line-height: 1.65;
-        }
-
-        .coastal-backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-            overflow: hidden;
-        }
-
-        .coastal-backdrop img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-        }
-
-        .coastal-backdrop::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, rgba(0, 50, 98, 0.02) 0%, rgba(0, 35, 65, 0.08) 55%, rgba(0, 25, 48, 0.28) 100%);
-        }
-
-        .page {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 32px 20px 56px;
-        }
-
-        .top-nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 18px;
-        }
-
-        .top-nav a {
-            text-decoration: none;
-            color: var(--accent);
-            font-size: 0.88rem;
-            font-weight: 600;
-            letter-spacing: 0.02em;
-            border: 1px solid rgba(255, 255, 255, 0.9);
-            background: rgba(255, 255, 255, 0.97);
-            padding: 7px 12px;
-            border-radius: 999px;
-            transition: all 0.2s ease;
-        }
-
-        .top-nav a.nav-publications {
-            color: var(--accent);
-            border-color: rgba(255, 255, 255, 0.9);
-            background: rgba(255, 255, 255, 0.97);
-        }
-
-        .top-nav a.nav-news {
-            color: #ffffff;
-            border-color: var(--accent);
-            background: var(--accent);
-        }
-
-        .top-nav a:hover {
-            border-color: #ffffff;
-            color: var(--accent);
-            background: #e7f0f7;
-            transform: translateY(-1px);
-        }
-
-        .content-panel {
-            background: var(--panel);
-            border: 1px solid rgba(255, 255, 255, 0.9);
-            border-radius: 20px;
-            padding: 24px;
-            box-shadow: var(--shadow);
-        }
-
-        .hero {
-            display: grid;
-            grid-template-columns: 176px minmax(0, 1fr);
-            gap: 22px;
-        }
-
-        .hero-left {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-
-        .profile-img {
-            width: 156px;
-            height: 156px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid #fff;
-            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.15);
-            margin-bottom: 10px;
-        }
-
-        h1 {
-            font-size: clamp(1.85rem, 3.6vw, 2.4rem);
-            line-height: 1.1;
-            margin-bottom: 8px;
-            color: var(--accent);
-        }
-
-        .quote {
-            margin-top: 8px;
-            margin-bottom: 14px;
-            color: var(--muted);
-            font-size: 0.95rem;
-        }
-
-        .contact-info {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 8px;
-        }
-
-        .contact-info a {
-            width: 36px;
-            height: 36px;
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--panel);
-            transition: all 0.2s ease;
-        }
-
-        .contact-info a:hover {
-            border-color: var(--soft-border);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(33, 35, 38, 0.15);
-        }
-
-        .iico {
-            width: 18px;
-            height: 18px;
-        }
-
-        .hero-right p {
-            color: var(--subtext);
-            margin-bottom: 12px;
-        }
-
-        .hero-right p:last-child {
-            margin-bottom: 0;
-        }
-
-        .hero-right a,
-        .item-description a,
-        .item-institution a {
-            color: var(--accent);
-            text-decoration-thickness: 1px;
-            text-underline-offset: 3px;
-        }
-
-        section {
-            margin-top: 40px;
-        }
-
-        h2 {
-            font-size: 1.35rem;
-            color: var(--section-heading);
-            margin-bottom: 18px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid var(--line);
-        }
-
-        .news-item {
-            display: grid;
-            grid-template-columns: 130px minmax(0, 1fr);
-            gap: 20px;
-            border-left: 3px solid var(--accent);
-            padding-left: 18px;
-        }
-
-        .news-date {
-            color: var(--accent);
-            font-size: 0.9rem;
-            font-weight: 600;
-            padding-top: 3px;
-        }
-
-        .news-title {
-            color: var(--heading);
-            font-size: 1.1rem;
-            line-height: 1.5;
-            margin-bottom: 4px;
-        }
-
-        .news-copy {
-            color: var(--subtext);
-        }
-
-        .news-papers {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px 20px;
-            margin-top: 10px;
-        }
-
-        .news-papers a {
-            color: var(--accent);
-            font-size: 0.9rem;
-            text-underline-offset: 3px;
-        }
-
-        #interests p {
-            margin-bottom: 12px;
-            color: var(--subtext);
-        }
-
-        #interests p:last-child {
-            margin-bottom: 0;
-        }
-
-        .publication-item + .publication-item {
-            border-top: 1px solid var(--line);
-            padding-top: 24px;
-            margin-top: 24px;
-        }
-
-        .publication-header {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) auto;
-            gap: 16px;
-            align-items: start;
-            margin-bottom: 8px;
-        }
-
-        .publication-title {
-            font-size: 1.06rem;
-            font-weight: 700;
-            color: var(--heading);
-            min-width: 0;
-        }
-
-        .venue-logo {
-            display: block;
-            width: 108px;
-            height: auto;
-        }
-
-        .publication-authors {
-            color: var(--subtext);
-            margin-bottom: 4px;
-        }
-
-        .publication-venue {
-            color: var(--accent);
-            font-size: 0.95rem;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .publication-abstract {
-            color: var(--subtext);
-            font-size: 0.95rem;
-            margin-bottom: 10px;
-        }
-
-        .publication-abstract p + p {
-            margin-top: 6px;
-        }
-
-        .contribution-note,
-        .publications-note {
-            margin-top: 16px;
-            color: var(--subtext);
-            font-size: 0.95rem;
-        }
-
-        .publications-note a {
-            color: var(--accent);
-            text-underline-offset: 3px;
-        }
-
-        .publication-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .publication-links a {
-            text-decoration: none;
-            font-size: 0.84rem;
-            font-weight: 700;
-            padding: 6px 11px;
-            border-radius: 10px;
-            border: 1px solid transparent;
-            transition: all 0.2s ease;
-        }
-
-        .publication-links a.primary {
-            background: var(--accent);
-            color: #fff;
-            border-color: var(--accent);
-        }
-
-        .publication-links a.secondary {
-            color: var(--accent);
-            border-color: var(--soft-border);
-            background: #edf3f8;
-        }
-
-        .publication-links a:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
-        }
-
-        .publication-links a.primary:hover {
-            background: var(--accent-hover);
-        }
-
-        #publications .publication-links a,
-        #publications .publication-links a.primary,
-        #publications .publication-links a.secondary {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: #ffffff;
-        }
-
-        #publications .publication-links a:hover {
-            background: var(--accent-hover);
-            border-color: var(--accent-hover);
-        }
-
-        .timeline-item {
-            position: relative;
-            padding-left: 88px;
-            padding-bottom: 18px;
-            margin-bottom: 16px;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .timeline-item:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-
-        .timeline-logo {
-            position: absolute;
-            left: 0;
-            top: 2px;
-            width: 64px;
-            height: 64px;
-            object-fit: contain;
-            border-radius: 12px;
-            border: 1px solid #edf0f2;
+            margin: 0;
             background: #fff;
-            padding: 6px;
+            color: #24272b;
+            font-family: "Inter", system-ui, sans-serif;
+            line-height: 1.55;
         }
 
-        .item-header {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            margin-bottom: 8px;
+        main {
+            width: min(46rem, calc(100% - 2.5rem));
+            margin: clamp(2rem, 6vw, 5rem) auto 4rem;
         }
 
-        .item-title {
-            font-weight: 700;
-            color: var(--heading);
+        a {
+            color: #214f81;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 0.17em;
         }
+        a:hover { color: #142f50; }
+        a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
-        .item-institution,
-        .item-company {
-            color: var(--muted);
+        h1, h2 {
+            margin: 0;
+            font-family: "PT Serif", Georgia, serif;
             font-weight: 500;
+            line-height: 1.18;
         }
+        h1 { font-size: clamp(2.3rem, 5vw, 3rem); }
+        h2 { margin-bottom: 1.25rem; font-size: 1.65rem; }
+        h3 { margin: 0; font-size: 1.07rem; font-weight: 650; line-height: 1.45; }
+        p { margin: 0; }
+        section { margin-top: 2.5rem; }
 
-        .item-date {
-            font-size: 0.88rem;
-            color: var(--muted);
-            white-space: nowrap;
+        .profile {
+            display: grid;
+            grid-template-columns: 1fr 7.5rem;
+            column-gap: 2rem;
+            align-items: start;
         }
+        .profile img { grid-column: 2; grid-row: 1 / 5; width: 100%; height: auto; }
+        .profile p, .contact { grid-column: 1; margin-top: 0.7rem; }
+        .contact { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
 
-        .item-description {
-            color: var(--subtext);
-        }
+        .publication + .publication { margin-top: 1.45rem; }
+        .authors, .venue, .note, .education-dates { font-size: 0.9375rem; }
+        .authors { margin-top: 0.18rem; }
+        .venue, .note, .education-dates { color: #525960; }
+        .venue a { margin-left: 0.65rem; }
+        .question { margin: 0.35rem 0 0; padding-left: 1.25rem; }
+        .note { margin-top: 1rem; }
+        sup { font-size: 0.7em; line-height: 0; }
 
-        .item-description ul {
-            margin-top: 8px;
-            padding-left: 18px;
-        }
+        .education { display: grid; gap: 0.65rem; }
+        .education p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+        .education-dates { white-space: nowrap; }
 
-        .item-description li {
-            margin-bottom: 4px;
-        }
-
-        @media (max-width: 900px) {
-            .content-panel {
-                padding: 22px;
-            }
-
-            .hero {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .hero-left {
-                align-items: flex-start;
-                text-align: left;
-            }
-
-            .contact-info {
-                justify-content: flex-start;
-            }
-        }
-
-        @media (max-width: 680px) {
-            .page {
-                padding: 20px 12px 40px;
-            }
-
-            .content-panel {
-                padding: 18px;
-                border-radius: 18px;
-            }
-
-            section {
-                margin-top: 32px;
-            }
-
-            .timeline-item {
-                padding-left: 0;
-            }
-
-            .timeline-logo {
-                position: static;
-                margin-bottom: 10px;
-            }
-
-            .news-item {
-                grid-template-columns: 1fr;
-                gap: 6px;
-                padding-left: 14px;
-            }
-
-            .publication-header {
-                gap: 12px;
-            }
-
-            .venue-logo {
-                width: 76px;
-            }
-
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-
-            a {
-                transition: none !important;
-            }
+        @media (max-width: 36rem) {
+            .profile { grid-template-columns: 1fr 4.8rem; column-gap: 1rem; align-items: center; }
+            .profile img { grid-row: 1; }
+            .profile p, .contact { grid-column: 1 / -1; }
+            section { margin-top: 2rem; }
         }
     </style>
 </head>
 <body>
-<div class="coastal-backdrop" aria-hidden="true">
-    <img src="assets/coast-sunset-1920.webp"
-         srcset="assets/coast-sunset-1280.webp 1280w, assets/coast-sunset-1920.webp 1920w, assets/coast-sunset-3840.webp 3840w, assets/coast-sunset-5946.webp 5946w"
-         sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" width="5946" height="3964" alt="" fetchpriority="high" decoding="async">
-</div>
-<div class="page">
-    <nav class="top-nav" aria-label="Main navigation">
-        <a href="#news" class="nav-news">News</a>
-        <a href="#interests">Research</a>
-        <a href="#publications" class="nav-publications">Publications</a>
-        <a href="#education">Education</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-    </nav>
-
-    <main class="content-panel">
-    <header class="hero">
-        <div class="hero-left">
-            <img src="assets/profile.jpeg" alt="Jihoon Kwon" class="profile-img">
-            <div class="contact-info">
-                <a href="mailto:kog0712@snu.ac.kr" aria-label="Email Jihoon Kwon">
-                    <img src="assets/mail.svg" class="iico" alt="">
-                </a>
-                <a href="https://github.com/JiH00nKw0n" target="_blank" rel="noopener noreferrer" aria-label="Jihoon Kwon GitHub">
-                    <img src="assets/github.svg" class="iico" alt="">
-                </a>
-                <a href="https://www.linkedin.com/in/jihoonkwon-127312240" target="_blank" rel="noopener noreferrer" aria-label="Jihoon Kwon LinkedIn">
-                    <img src="assets/linkedin.svg" class="iico" alt="">
-                </a>
-                <a href="https://scholar.google.com/citations?user=AFBlcwsAAAAJ&amp;hl=ko" target="_blank" rel="noopener noreferrer" aria-label="Jihoon Kwon Google Scholar">
-                    <img src="assets/googlescholar.svg" class="iico" alt="">
-                </a>
-            </div>
-        </div>
-        <div class="hero-right">
+    <main>
+        <header class="profile">
             <h1>Jihoon Kwon</h1>
-            <div class="quote">Extraordinary achievements are born from the accumulation of ordinary efforts.</div>
-            <p>
-                I am a master's student at <a href="https://gsai.snu.ac.kr/en/" target="_blank" rel="noopener noreferrer">Seoul National University</a>,
-                advised by <a href="https://sites.google.com/view/jydo/home" target="_blank" rel="noopener noreferrer">Prof. Jaeyoung Do</a> in the <a href="https://aidas.snu.ac.kr/" target="_blank" rel="noopener noreferrer">AIDAS Lab</a>.
-            </p>
-            <p>
-                I study how models represent information internally and how we can use that understanding to improve their performance.
-                My work spans language models, multi-modal models, and vision-language-action models.
-            </p>
-        </div>
-    </header>
+            <img src="assets/profile.jpeg" width="827" height="1064" alt="Portrait of Jihoon Kwon">
+            <p>I'm a master's student at <a href="https://gsai.snu.ac.kr/en/">Seoul National University</a>,
+                advised by <a href="https://sites.google.com/view/jydo/home">Jaeyoung Do</a> in the
+                <a href="https://aidas.snu.ac.kr/">AIDAS Lab</a>.</p>
+            <p id="interests">I study how deep learning models represent information internally and how we can use that understanding to control their behavior.</p>
+            <nav class="contact" aria-label="Contact and profiles">
+                <a href="mailto:kog0712@snu.ac.kr">Email</a>
+                <a href="https://scholar.google.com/citations?user=AFBlcwsAAAAJ&amp;hl=en">Google Scholar</a>
+                <a href="https://github.com/JiH00nKw0n">GitHub</a>
+                <a href="https://www.linkedin.com/in/jihoonkwon-127312240">LinkedIn</a>
+            </nav>
+        </header>
 
-    <section id="news" aria-labelledby="news-heading">
-        <h2 id="news-heading">News</h2>
-        <article class="news-item">
-            <time class="news-date" datetime="2026-09">September 2026</time>
-            <div>
-                <h3 class="news-title">Two papers accepted to NeurIPS 2026</h3>
-                <p class="news-copy">I'm a co-first author on both papers.</p>
-                <div class="news-papers">
-                    <a href="#same-concept">Same Concept, Different Directions</a>
-                    <a href="#task-vectors">Distributional Alignment for Task Vectors</a>
-                </div>
-            </div>
-        </article>
-    </section>
+        <section id="publications" aria-labelledby="publications-heading">
+            <h2 id="publications-heading">Selected Publications</h2>
 
-    <section id="interests">
-        <h2>Research Interests</h2>
-        <p>
-            My research focuses on understanding and improving the internal representations of deep learning models.
-            These representations, often called embeddings, encode information as vectors.
-            I study what they capture and how changing them affects a model's behavior, with the goal of using that understanding to improve model performance.
-        </p>
-    </section>
-
-    <section id="publications">
-        <h2>Selected Publications</h2>
-
-        <div class="publication-item" id="same-concept">
-            <div class="publication-header">
-                <h3 class="publication-title">Same Concept, Different Directions: Cross-Modal Feature Heterogeneity in Sparse Autoencoders</h3>
-                <img class="venue-logo" src="assets/neurips.svg" alt="NeurIPS" width="108" height="49">
-            </div>
-            <div class="publication-authors">Chungpa Lee<sup>*</sup>, <strong>Jihoon Kwon<sup>*</sup></strong>, Kyle Min, Jy-yong Sohn</div>
-            <div class="publication-venue">Conference on Neural Information Processing Systems (NeurIPS 2026)</div>
-            <div class="publication-abstract">
-                <p><strong>Question:</strong> Do semantically corresponding image and text features share the same feature vector direction in the joint embedding space of CLIP-style multi-modal models?</p>
-                <p><strong>Answer:</strong> Semantically corresponding image and text features <strong>can have different feature vector directions</strong>. The proposed method trains separate sparse autoencoders on image and text embeddings, then <strong>aligns corresponding latent coordinates</strong> using activation correlations without changing the learned feature vector directions.</p>
-            </div>
-            <div class="publication-links">
-                <a class="primary" href="https://arxiv.org/abs/2606.29888" target="_blank" rel="noopener noreferrer">Paper</a>
-                <a class="secondary" href="https://github.com/JiH00nKw0n/cross_modal_feature_heterogeneity" target="_blank" rel="noopener noreferrer">Code</a>
-            </div>
-        </div>
-
-        <div class="publication-item" id="task-vectors">
-            <div class="publication-header">
-                <h3 class="publication-title">Distributional Alignment as a Criterion for Designing Task Vectors in In-Context Learning</h3>
-                <img class="venue-logo" src="assets/neurips.svg" alt="NeurIPS" width="108" height="49">
-            </div>
-            <div class="publication-authors"><strong>Jihoon Kwon<sup>*</sup></strong>, Jiwon Choi<sup>*</sup>, Jy-yong Sohn</div>
-            <div class="publication-venue">Conference on Neural Information Processing Systems (NeurIPS 2026)</div>
-            <div class="publication-abstract">
-                <p><strong>Question:</strong> How can we evaluate and design task vectors that encode task-relevant information from <em>in-context learning</em>?</p>
-                <p><strong>Answer:</strong> The proposed metric <strong>measures the discrepancy between next-token probability distributions</strong> over task labels under task-vector inference and <em>in-context learning</em>. Lower discrepancy correlates with higher classification accuracy. Guided by the proposed metric, Linear Task Vector estimates task vectors through <strong>linear regression</strong> on the difference between the last input token's final-layer hidden states with and without demonstrations.</p>
-            </div>
-            <div class="publication-links">
-                <a class="primary" href="https://arxiv.org/abs/2605.20730" target="_blank" rel="noopener noreferrer">Paper</a>
-                <a class="secondary" href="https://github.com/JiH00nKw0n/LTV" target="_blank" rel="noopener noreferrer">Code</a>
-            </div>
-        </div>
-
-        <div class="publication-item">
-            <div class="publication-header">
-                <div class="publication-title">Enhancing Compositional Reasoning in CLIP via Reconstruction and Alignment of Text Descriptions</div>
-                <img class="venue-logo" src="assets/neurips.svg" alt="NeurIPS" width="108" height="49">
-            </div>
-            <div class="publication-authors"><strong>Jihoon Kwon</strong>, Kyle Min, Jy-yong Sohn</div>
-            <div class="publication-venue">Conference on Neural Information Processing Systems (NeurIPS 2025)</div>
-            <div class="publication-abstract">
-                <p><strong>Question:</strong> How can CLIP's text encoder better capture relationships between words to improve compositional reasoning?</p>
-                <p><strong>Answer:</strong> The proposed READ method supplements contrastive fine-tuning with <strong>reconstruction of paraphrased captions</strong> from original caption embeddings through a frozen decoder, plus <strong>alignment between original and paraphrased caption embeddings</strong>. Applying READ to CLIP yields READ-CLIP and improves compositional reasoning across five benchmarks.</p>
-            </div>
-            <div class="publication-links">
-                <a class="primary" href="https://neurips.cc/virtual/2025/poster/119758" target="_blank" rel="noopener noreferrer">Paper</a>
-                <a class="secondary" href="https://anonymous.4open.science/r/READ-CLIP-6311/README.md" target="_blank" rel="noopener noreferrer">Code</a>
-            </div>
-        </div>
-
-        <p class="contribution-note">* Equal Contribution</p>
-        <p class="publications-note">For my other papers, including work at ACL and EMNLP, see my <a href="https://scholar.google.com/citations?user=AFBlcwsAAAAJ&amp;hl=ko" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>
-    </section>
-
-    <section id="education">
-        <h2>Education</h2>
-        <div class="timeline-item">
-            <img src="assets/snu.svg" alt="Seoul National University" class="timeline-logo">
-            <div class="item-header">
-                <div>
-                    <div class="item-title">M.S. in Artificial Intelligence</div>
-                    <div class="item-institution">Seoul National University, Republic of Korea</div>
-                </div>
-                <div class="item-date">2026/09 &ndash; Present</div>
-            </div>
-            <div class="item-description">
-                <a href="https://gsai.snu.ac.kr/en/" target="_blank" rel="noopener noreferrer">Interdisciplinary Program in Artificial Intelligence (IPAI)</a><br>
-                Advised by <a href="https://sites.google.com/view/jydo/home" target="_blank" rel="noopener noreferrer">Prof. Jaeyoung Do</a> in the <a href="https://aidas.snu.ac.kr/" target="_blank" rel="noopener noreferrer">AIDAS Lab</a>.
-            </div>
-        </div>
-
-        <div class="timeline-item">
-            <img src="assets/snu.svg" alt="Seoul National University" class="timeline-logo">
-            <div class="item-header">
-                <div>
-                    <div class="item-title">B.S. in Industrial Engineering</div>
-                    <div class="item-institution">Seoul National University, Republic of Korea</div>
-                </div>
-                <div class="item-date">2019/02 - 2025/08</div>
-            </div>
-            <div class="item-description">
-                Double Major: Business Administration<br>
-                Relevant Coursework: Machine Learning, Optimization, Statistics
-            </div>
-        </div>
-    </section>
-
-    <section id="experience">
-        <h2>Work Experience</h2>
-        <div class="timeline-item">
-            <img src="assets/linqalpha.svg" alt="LinqAlpha" class="timeline-logo">
-            <div class="item-header">
-                <div>
-                    <div class="item-title">Principal AI Researcher</div>
-                    <div class="item-company">LinqAlpha</div>
-                </div>
-                <div class="item-date">2023/09 &ndash; 2026/08</div>
-            </div>
-            <div class="item-description">
-                <ul>
-                    <li>Developed methods for tracking evolving signals in corporate disclosures with language models, reported in <a href="https://arxiv.org/abs/2510.03195" target="_blank" rel="noopener noreferrer">From Text to Alpha</a> (EMNLP 2026, Industry Track).</li>
-                    <li>Co-developed methods that use language models to filter misleading trading signals in prediction markets, reported in <a href="https://openreview.net/forum?id=eSWDnWIweI#discussion" target="_blank" rel="noopener noreferrer">LLM as a Risk Manager</a> (ACL 2026, Industry Track, Oral).</li>
-                    <li>Co-developed <a href="https://icaif25.org/accepted-papers/" target="_blank" rel="noopener noreferrer">FinAgentBench and FinDER</a>, datasets for evaluating financial information retrieval and question answering (ACM ICAIF 2025).</li>
+            <article class="publication" id="task-vectors">
+                <h3><a href="https://arxiv.org/abs/2605.20730">Distributional Alignment as a Criterion for Designing Task Vectors in In-Context Learning</a></h3>
+                <p class="authors"><strong>Jihoon Kwon</strong><sup>*</sup>, Jiwon Choi<sup>*</sup>, Jy-yong Sohn</p>
+                <p class="venue"><em>NeurIPS 2026</em> <a href="https://github.com/JiH00nKw0n/LTV" aria-label="Code for the task vectors paper">Code</a></p>
+                <ul class="question">
+                    <li><strong>Main question:</strong> How can we design a principled method for extracting task vectors from a model’s internal activations during in-context learning?</li>
                 </ul>
-            </div>
-        </div>
+            </article>
 
-        <div class="timeline-item">
-            <img src="assets/yonsei.svg" alt="Yonsei University" class="timeline-logo">
-            <div class="item-header">
-                <div>
-                    <div class="item-title">Research Intern</div>
-                    <div class="item-company">ITML Lab, Yonsei University</div>
-                </div>
-                <div class="item-date">2024/07 &ndash; 2026/08</div>
-            </div>
-            <div class="item-description">
-                <ul>
-                    <li>Proposed READ, a fine-tuning method for improving compositional reasoning in vision-language models, and applied READ to CLIP to obtain READ-CLIP (NeurIPS 2025).</li>
-                    <li>Co-developed Linear Task Vector, which uses linear regression to estimate the demonstration-induced change in the last token's final-layer hidden state (NeurIPS 2026, co-first author).</li>
-                    <li>Co-developed a method to extract and match semantically corresponding image and text features while preserving modality-specific feature vector directions (NeurIPS 2026, co-first author).</li>
+            <article class="publication" id="same-concept">
+                <h3><a href="https://arxiv.org/abs/2606.29888">Same Concept, Different Directions: Cross-Modal Feature Heterogeneity in Sparse Autoencoders</a></h3>
+                <p class="authors">Chungpa Lee<sup>*</sup>, <strong>Jihoon Kwon</strong><sup>*</sup>, Kyle Min, Jy-yong Sohn</p>
+                <p class="venue"><em>NeurIPS 2026</em> <a href="https://github.com/JiH00nKw0n/cross_modal_feature_heterogeneity" aria-label="Code for Same Concept, Different Directions">Code</a></p>
+                <ul class="question">
+                    <li><strong>Main question:</strong> When an image feature and a text feature represent the same single meaning, do they have the same direction in the shared embedding space?</li>
                 </ul>
-            </div>
-        </div>
-    </section>
+            </article>
 
-    <section id="projects">
-        <h2>Projects</h2>
-
-        <div class="timeline-item">
-            <img src="assets/sqa.avif" alt="SQA Alphathon 2025" class="timeline-logo">
-            <div class="item-header">
-                <div class="item-title">SQA Alphathon 2025 Winner: Tracking Evolving Signals in Corporate Disclosures</div>
-                <div class="item-date">October 2025</div>
-            </div>
-            <div class="item-description">
-                Developed an end-to-end LLM system for stock return prediction by detecting strategic metric shifts in earnings calls.
-                <ul>
-                    <li>Won SQA Alphathon 2025 with 3.6x better forecasting performance than the original method.</li>
-                    <li>Designed context-aware extraction and semantic scoring to capture evolving corporate narratives.</li>
-                    <li>Led full project execution from problem definition to final validation.</li>
+            <article class="publication" id="read-clip">
+                <h3><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/1487b44589123633117fb27d10bebcda-Abstract-Conference.html">Enhancing Compositional Reasoning in CLIP via Reconstruction and Alignment of Text Descriptions</a></h3>
+                <p class="authors"><strong>Jihoon Kwon</strong>, Kyle Min, Jy-yong Sohn</p>
+                <p class="venue"><em>NeurIPS 2025</em> <a href="https://github.com/JiH00nKw0n/READ-CLIP" aria-label="Code for READ-CLIP">Code</a></p>
+                <ul class="question">
+                    <li><strong>Main question:</strong> Can we improve a vision-language model’s compositional reasoning by training its text encoder to capture relationships between words in a caption?</li>
                 </ul>
-            </div>
-            <div class="publication-links">
-                <a class="secondary" href="https://www.alphathon.org/winners/" target="_blank" rel="noopener noreferrer">Competition</a>
-                <a class="secondary" href="https://www.linkedin.com/posts/society-of-quantitative-analysts_csp-alphathon-alphathon2025-activity-7382497413611134976-JSV6?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAADvYwy8B2B-Te9RxithhN1mpwqEiCljaC_4" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <a class="secondary" href="https://arxiv.org/abs/2510.03195" target="_blank" rel="noopener noreferrer">Short Paper</a>
-            </div>
-        </div>
+            </article>
+            <p class="note"><sup>*</sup> These authors contributed equally.</p>
+        </section>
 
-        <div class="timeline-item">
-            <img src="https://framerusercontent.com/images/hR0zBf3gaEChVdowK2MBsfMrwHc.png?scale-down-to=2048&amp;lossless=1" alt="LinqAlpha Project" class="timeline-logo">
-            <div class="item-header">
-                <div class="item-title">World Best Vector-based Retrieval Model (Linq-Embed-Mistral)</div>
-                <div class="item-date">May 2024</div>
+        <section id="education" aria-labelledby="education-heading">
+            <h2 id="education-heading">Education</h2>
+            <div class="education">
+                <p><span>M.S. in Artificial Intelligence, Seoul National University</span>
+                    <span class="education-dates">Sept. 2026 – present</span></p>
+                <p><span>B.S. in Industrial Engineering, Seoul National University<br>Double major in Business Administration</span>
+                    <span class="education-dates">Feb. 2019 – Aug. 2025</span></p>
             </div>
-            <div class="item-description">
-                Built data pipeline and training infrastructure for Linq-Embed-Mistral, a state-of-the-art embedding model.
-                <ul>
-                    <li>Achieved #1 on the Hugging Face MTEB leaderboard among 200+ models.</li>
-                    <li>Designed hard-negative mining and dataset curation strategies for robust generalization.</li>
-                    <li>Implemented the complete data and evaluation pipeline for systematic optimization.</li>
-                </ul>
-            </div>
-            <div class="publication-links">
-                <a class="secondary" href="https://huggingface.co/spaces/mteb/leaderboard" target="_blank" rel="noopener noreferrer">Leaderboard</a>
-                <a class="secondary" href="https://www.linkedin.com/posts/chanyeolchoi_weve-just-updated-the-mteb-embeddings-activity-7300563744697290752-bVjV?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAADvYwy8B2B-Te9RxithhN1mpwqEiCljaC_4" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <a class="secondary" href="https://linqalpha.com/blog/linq-embed-mistral" target="_blank" rel="noopener noreferrer">Blog</a>
-            </div>
-        </div>
-    </section>
+        </section>
     </main>
-</div>
 </body>
 </html>
